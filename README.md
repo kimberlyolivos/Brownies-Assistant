@@ -48,7 +48,7 @@ flowchart LR
 Edita `public/config.js` con la URL y la anon key de Supabase (son públicas por diseño; la seguridad la dan las reglas RLS).
 
 ### 3. Gemini
-Crea una clave en aistudio.google.com/apikey. Ojo: en el plan gratis Google puede usar lo que envíes para mejorar sus productos; el diario incluye datos de salud de la mascota. Para evitarlo, activa facturación (el costo del chat es de centavos al mes) y fija un límite de gasto.
+Crea una clave en aistudio.google.com/apikey. Actualmente se usa el plan gratis Google puede usar lo que envíes para mejorar sus productos, pero es limitado. También se puede activar facturación y fijar un límite de gasto.
 
 ### 4. Vercel
 1. Sube este proyecto a un repo **privado** de GitHub.
