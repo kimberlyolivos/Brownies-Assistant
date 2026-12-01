@@ -1,6 +1,6 @@
 [
  {
-  "text": "Brownie tuvo una deposición blanda a las 8:00",
+  "text": "Brownie fue al baño a las 8:00, blanda",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -9,7 +9,7 @@
   }
  },
  {
-  "text": "Ayer tuvo una deposición dura, sin sangre",
+  "text": "Ayer fue al baño: dura, sin sangre",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -18,7 +18,7 @@
   }
  },
  {
-  "text": "Tuvo una deposición con sangre hoy a las 7:30",
+  "text": "Fue al baño hoy a las 7:30, con sangre",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -27,7 +27,7 @@
   }
  },
  {
-  "text": "Deposición pastosa con moco esta mañana",
+  "text": "Fue al baño esta mañana: pastosa y con moco",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -35,7 +35,7 @@
   }
  },
  {
-  "text": "Hizo una deposición normal a las 18:00",
+  "text": "Fue al baño a las 18:00, normal",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -167,7 +167,7 @@
   }
  },
  {
-  "text": "Hizo una deposición",
+  "text": "Fue al baño",
   "tool": null
  },
  {
