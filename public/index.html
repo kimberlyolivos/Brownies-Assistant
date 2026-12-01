@@ -961,7 +961,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var cta = h('button', {class:'cta', type:'button', onclick:function () { go('chat'); }}); cta.appendChild(svgIcon('plus')); cta.appendChild(document.createTextNode('Registrar peso con Claude'));
     return h('div', {class:'view'}, card, cta, viewWeight());
   }
-  /* ---------- chat dentro de la página (usa Claude de tu cuenta) ---------- */
+  /* ---------- chat dentro de la página (en la versión web responde Gemini vía /api/chat) ---------- */
   var CHAT_KEY = 'brownie_chat_v1';
   try { var saved = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null'); if (saved && Array.isArray(saved.log)) { chatLog = saved.log.slice(-40); chatTurns = (saved.turns || []).slice(-12); } } catch (e) {}
   function persistChat() { try { localStorage.setItem(CHAT_KEY, JSON.stringify({log:chatLog.slice(-40), turns:chatTurns.slice(-12)})); } catch (e) {} }

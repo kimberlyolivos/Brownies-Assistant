@@ -1,3 +1,8 @@
+// Núcleo del agente: función serverless que conversa con Gemini y ejecuta sus herramientas sobre Supabase.
+//
+// Flujo: valida al usuario -> envía la conversación a Gemini -> ejecuta las herramientas que pida
+// (con validación en el servidor) -> devuelve la respuesta final.
+//
 // POST /api/chat  ->  { text, saved: [{id,title,type}] }
 // Cuerpo: { turns: [{role:'user'|'assistant', content:string}, ...] }  (el primer turno lleva el contexto del diario)
 import { GoogleGenAI } from '@google/genai';
@@ -5,8 +10,9 @@ import { CHAT_RULES } from './_rules.js';
 
 const TYPES = ['poop', 'food', 'mood', 'med', 'exam', 'symptom', 'weight', 'vet', 'other'];
 const MAX_TURNS = 14, MAX_CHARS = 16000, MAX_ROUNDS = 6;
-const hits = new Map(); // límite simple por correo (por instancia)
+const hits = new Map(); // límite de uso por token de sesión (en memoria de cada instancia)
 
+// Declaración de las herramientas que el modelo puede llamar.
 const SAVE_DECL = {
   name: 'save_entry',
   description: 'Guarda un registro nuevo en el diario de Brownie (ida al baño, comida, ánimo, medicina, examen, síntoma, peso, visita al veterinario u otro). Úsalo solo cuando tengas los datos esenciales.',
@@ -71,6 +77,7 @@ const TOOL_DECLS = [
 
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s));
 
+// Validación: nada de lo que propone el modelo se guarda sin pasar por aquí.
 function cleanEntry(a) {
   const type = String(a.type || '');
   if (!TYPES.includes(type)) throw new Error('Tipo no válido: ' + type);
@@ -128,6 +135,7 @@ export function userConfirmed(turns, entry) {
 }
 const limaToday = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
 
+// Implementación de las herramientas. Usan el token del usuario, así que las reglas RLS siempre aplican.
 function makeTools({ SB, sbHeaders, fetchFn, saved, turns }) {
   const rest = (method, path, body, prefer) => fetchFn(SB + '/rest/v1/' + path, { method, headers: { ...sbHeaders, ...(prefer ? { Prefer: prefer } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   const need = async (r, what) => { if (!r.ok) throw new Error(what + ' (' + r.status + ')'); return r.json(); };
@@ -213,6 +221,7 @@ function makeTools({ SB, sbHeaders, fetchFn, saved, turns }) {
   };
 }
 
+// Las dependencias (ai, fetch, env) se pueden inyectar para probar sin servicios reales.
 export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
   return async function handler(req, res) {
     if (req.method !== 'POST') return json(res, 405, { error: 'method' });
@@ -232,7 +241,7 @@ export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
     } catch { /* cae a no miembro */ }
     if (!member) return json(res, 403, { error: 'forbidden' });
 
-    // límite: 30 mensajes por 10 min por token
+    // Límite de uso: 30 mensajes cada 10 minutos por sesión
     const now = Date.now(), k = jwt.slice(-24);
     const arr = (hits.get(k) || []).filter((t) => now - t < 600000);
     if (arr.length >= 30) return json(res, 429, { error: 'rate_limited' });
@@ -255,6 +264,7 @@ export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
     const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const saved = [];
     const tools = makeTools({ SB, sbHeaders, fetchFn, saved, turns });
+    // Bucle del agente: el modelo pide herramientas hasta responder en texto (máximo MAX_ROUNDS).
     try {
       for (let round = 0; round < MAX_ROUNDS; round++) {
         const out = await client.models.generateContent({

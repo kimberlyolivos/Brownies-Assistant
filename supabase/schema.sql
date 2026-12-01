@@ -1,4 +1,6 @@
--- Diario de Brownie · esquema de Supabase
+-- Brownie's Assistant · modelo de datos y seguridad
+-- members: quién puede entrar. entries: el diario. Row Level Security protege ambas tablas.
+--
 -- Pégalo completo en Supabase > SQL Editor > Run.
 
 create table if not exists public.members (

@@ -1,16 +1,34 @@
-# Brownie's Assistant
+# 🐾 Brownie's Assistant
 
-Diario de salud para mi perra, Brownie, que se llena conversando: escribes en español lo que pasó y un agente con IA lo registra.
+**Un diario de salud para mascotas que se llena conversando.** Escribes en español lo que pasó y un agente de IA lo convierte en registros ordenados. Nació para cuidar a Brownie, mi perra.
+
+`Gemini (function calling)` · `Vercel Functions` · `Supabase (Auth, RLS, Realtime)` · `HTML + JavaScript`
 
 ## El problema
-Anotar las idas al baño, comidas, medicinas, peso, exámenes y visitas al veterinario en formularios es lento y se termina olvidando. Aquí basta con contarlo.
+Anotar en formularios las idas al baño, comidas, medicinas, peso, exámenes y visitas al veterinario es lento y se termina olvidando.
+
+## La solución
+Basta con contarlo:
+
+> «Ayer la pesé: 17 kilos» → registro de peso con la fecha de ayer.
+>
+> «Le di 0.5 ml de Proteliv a las 9:00» → dosis registrada a esa hora.
 
 ## Qué hace el agente
-- Registra, corrige, busca y elimina entradas, y actualiza el plan de alimentos.
+- Registra, corrige, busca y elimina entradas del diario.
+- Actualiza el plan de alimentación de la nutricionista.
 - Pregunta cuando falta un dato esencial.
 - No diagnostica ni cambia dosis; ante señales de alarma sugiere llamar a la veterinaria.
 
-## Cómo funciona
+| Herramienta | Función |
+|---|---|
+| `save_entry` | Crea un registro |
+| `update_entry` | Corrige un registro existente |
+| `delete_entry` | Elimina, previa confirmación |
+| `search_entries` | Busca en todo el historial |
+| `update_food_plan` | Crea una nueva versión del plan de alimentos |
+
+## Arquitectura
 ```mermaid
 flowchart LR
   U[Mensaje en español] --> F["/api/chat (Vercel)"]
@@ -20,19 +38,29 @@ flowchart LR
   S --> W[Página web]
 ```
 
-## Cuidados
-- La clave de Gemini vive solo en el servidor.
-- Solo los correos autorizados leen y escriben (Row Level Security).
-- Los datos que propone el modelo se validan antes de guardarse.
-- Para borrar, el servidor comprueba que se haya preguntado por ese registro y que la respuesta sea un sí.
+## Decisiones de diseño
+- **La clave de Gemini vive solo en el servidor.**
+- **Acceso restringido:** solo los correos autorizados leen y escriben (Row Level Security).
+- **El modelo propone, el servidor valida** los datos antes de guardarlos.
+- **Borrado protegido:** el servidor comprueba que se haya preguntado por ese registro y que la respuesta sea un sí.
 
-## Evaluación
-`npm test` prueba la lógica con Gemini y Supabase simulados.
-`GEMINI_API_KEY=... npm run eval` usa Gemini real (con base de datos simulada) sobre las frases de `eval/cases.json` y mide herramienta, tipo, fecha, hora y campos.
+## Calidad y evaluación
+- `npm test`: prueba la lógica con Gemini y Supabase simulados.
+- `GEMINI_API_KEY=... npm run eval`: usa Gemini real (con base de datos simulada) sobre 30 frases de `eval/cases.json` y mide herramienta, tipo, fecha, hora y campos.
 
 ## Limitaciones
-- El límite de 30 mensajes cada 10 minutos vive en memoria de cada instancia; no es un límite global.
-- La confirmación de borrado se basa en el historial que envía la página; protege contra errores del modelo, no contra un usuario autorizado que altere la petición.
+- El límite de 30 mensajes cada 10 minutos vive en memoria de cada instancia; no es global.
+- La confirmación de borrado se basa en el historial que envía la página: protege contra errores del modelo, no contra un usuario autorizado que altere la petición.
+
+## Estructura
+| Ruta | Contenido |
+|---|---|
+| `public/index.html` | Interfaz completa |
+| `public/shim.js` | Conexión con Supabase y `/api/chat` |
+| `api/chat.js` | Autenticación, agente y herramientas |
+| `api/_rules.js` | Instrucciones del asistente |
+| `supabase/schema.sql` | Tablas, reglas de acceso y tiempo real |
+| `test/`, `eval/` | Pruebas y evaluación |
 
 ## Puesta en marcha (≈20 min)
 
@@ -48,18 +76,18 @@ flowchart LR
 Edita `public/config.js` con la URL y la anon key de Supabase (son públicas por diseño; la seguridad la dan las reglas RLS).
 
 ### 3. Gemini
-Crea una clave en aistudio.google.com/apikey. Actualmente se usa el plan gratis Google puede usar lo que envíes para mejorar sus productos, pero es limitado. También se puede activar facturación y fijar un límite de gasto.
+Crea una clave en aistudio.google.com/apikey. El proyecto usa el plan gratuito, que es limitado y permite a Google usar lo enviado para mejorar sus productos. También se puede activar facturación y fijar un límite de gasto.
 
 ### 4. Vercel
-1. Sube este proyecto a un repo **privado** de GitHub.
+1. Haz un fork o sube tu copia a GitHub (nunca incluyas claves ni datos reales).
 2. En vercel.com → Add New Project → importa el repo (Framework: *Other*).
 3. **Environment Variables**: `GEMINI_API_KEY`, `GEMINI_MODEL` (por defecto `gemini-3.5-flash-lite`), `SUPABASE_URL`, `SUPABASE_ANON_KEY`.
 4. Deploy. Copia la URL y vuelve al paso 1.5.
 
 ## Probar en local
-`npm install && npm test` (prueba la función del chat con Gemini y Supabase simulados).
+Requiere Node 20 o superior.
 
-## Estructura
-- `public/index.html`: toda la interfaz. `public/shim.js`: conecta la interfaz con Supabase y `/api/chat`.
-- `api/chat.js`: valida al usuario, llama a Gemini y guarda registros con la herramienta `save_entry`. `api/_rules.js`: instrucciones del asistente.
-- `supabase/schema.sql`: tablas, reglas de acceso y tiempo real.
+```bash
+npm install
+npm test
+```
