@@ -1,4 +1,5 @@
-// Estos dos valores son públicos por diseño (la seguridad la da Row Level Security en Supabase).
+// Configuración pública del cliente. Estos valores pueden verse en el navegador por diseño:
+// el acceso a los datos lo controla Row Level Security en Supabase.
 // Project URL y Publishable key (Project Settings > API Keys).
 window.APP_CONFIG = {
   SUPABASE_URL: "https://mskcynulxmjiqglhehkc.supabase.co",

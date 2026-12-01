@@ -1,4 +1,6 @@
-// Reemplaza window.claude por Supabase (datos + login) y /api/chat (Gemini).
+// Capa de adaptación de la versión web.
+// La interfaz se diseñó contra window.claude; este archivo ofrece esa misma API usando
+// Supabase (datos, inicio de sesión y tiempo real) y /api/chat (Gemini).
 (function () {
   'use strict';
   var cfg = window.APP_CONFIG || {};

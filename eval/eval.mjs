@@ -1,4 +1,5 @@
-// Evaluación con Gemini real y Supabase simulado (no toca el diario).
+// Evaluación del agente: mide si Gemini elige la herramienta y extrae bien los datos de cada frase.
+// Usa Gemini real y Supabase simulado (no toca el diario).
 // Uso: GEMINI_API_KEY=... npm run eval
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI } from '@google/genai';

@@ -1,3 +1,4 @@
+// Pruebas de la función del chat con Gemini y Supabase simulados (no requieren claves).
 import assert from 'node:assert/strict';
 import { makeHandler } from '../api/chat.js';
 
