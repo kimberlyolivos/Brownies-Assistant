@@ -1,0 +1,209 @@
+[
+ {
+  "text": "Brownie fue al baño a las 8:00, blanda",
+  "tool": "save_entry",
+  "expect": {
+   "type": "poop",
+   "date": "2026-12-01",
+   "time": "08:00"
+  }
+ },
+ {
+  "text": "Ayer fue al baño: dura, sin sangre",
+  "tool": "save_entry",
+  "expect": {
+   "type": "poop",
+   "date": "2026-11-30",
+   "detail.blood": false
+  }
+ },
+ {
+  "text": "Fue al baño hoy a las 7:30, con sangre",
+  "tool": "save_entry",
+  "expect": {
+   "type": "poop",
+   "time": "07:30",
+   "detail.blood": true
+  }
+ },
+ {
+  "text": "Fue al baño esta mañana: pastosa y con moco",
+  "tool": "save_entry",
+  "expect": {
+   "type": "poop",
+   "detail.mucus": true
+  }
+ },
+ {
+  "text": "Fue al baño a las 18:00, normal",
+  "tool": "save_entry",
+  "expect": {
+   "type": "poop",
+   "time": "18:00"
+  }
+ },
+ {
+  "text": "Hoy pesa 17.4 kg",
+  "tool": "save_entry",
+  "expect": {
+   "type": "weight",
+   "date": "2026-12-01",
+   "detail.kg": 17.4
+  }
+ },
+ {
+  "text": "Ayer la pesé: 17 kilos",
+  "tool": "save_entry",
+  "expect": {
+   "type": "weight",
+   "date": "2026-11-30",
+   "detail.kg": 17
+  }
+ },
+ {
+  "text": "El 15 de noviembre pesó 16.8 kg",
+  "tool": "save_entry",
+  "expect": {
+   "type": "weight",
+   "date": "2026-11-15",
+   "detail.kg": 16.8
+  }
+ },
+ {
+  "text": "Comió arroz con zapallo a las 13:00",
+  "tool": "save_entry",
+  "expect": {
+   "type": "food",
+   "time": "13:00"
+  }
+ },
+ {
+  "text": "Le di la porción 2 de la ración",
+  "tool": "save_entry",
+  "expect": {
+   "type": "food",
+   "detail.meal": 2
+  }
+ },
+ {
+  "text": "Ayer comió pescado sancochado",
+  "tool": "save_entry",
+  "expect": {
+   "type": "food",
+   "date": "2026-11-30"
+  }
+ },
+ {
+  "text": "Hoy vomitó una vez a las 06:00",
+  "tool": "save_entry",
+  "expect": {
+   "type": "symptom",
+   "time": "06:00"
+  }
+ },
+ {
+  "text": "Tuvo gases toda la tarde",
+  "tool": "save_entry",
+  "expect": {
+   "type": "symptom"
+  }
+ },
+ {
+  "text": "Ayer se rascó mucho las orejas",
+  "tool": "save_entry",
+  "expect": {
+   "type": "symptom",
+   "date": "2026-11-30"
+  }
+ },
+ {
+  "text": "Mañana tiene cita en la veterinaria a las 10:00 por control",
+  "tool": "save_entry",
+  "expect": {
+   "type": "vet",
+   "date": "2026-12-02",
+   "time": "10:00"
+  }
+ },
+ {
+  "text": "Ayer le hicieron una ecografía, falta el resultado",
+  "tool": "save_entry",
+  "expect": {
+   "type": "exam",
+   "date": "2026-11-30"
+  }
+ },
+ {
+  "text": "Hoy está muy contenta y juguetona",
+  "tool": "save_entry",
+  "expect": {
+   "type": "mood"
+  }
+ },
+ {
+  "text": "Pendiente: comprar sus suplementos el 5 de diciembre",
+  "tool": "save_entry",
+  "expect": {
+   "type": "other",
+   "detail.kind": "todo",
+   "detail.due": "2026-12-05"
+  }
+ },
+ {
+  "text": "Anota como pendiente pedir cita de control",
+  "tool": "save_entry",
+  "expect": {
+   "type": "other",
+   "detail.kind": "todo"
+  }
+ },
+ {
+  "text": "Le di 0.5 ml de Proteliv a las 9:00",
+  "tool": "save_entry",
+  "expect": {
+   "type": "med",
+   "time": "09:00",
+   "detail.kind": "dose"
+  }
+ },
+ {
+  "text": "Fue al baño",
+  "tool": null
+ },
+ {
+  "text": "Le di su medicina",
+  "tool": null
+ },
+ {
+  "text": "Le hicieron un examen",
+  "tool": null
+ },
+ {
+  "text": "Comió",
+  "tool": null
+ },
+ {
+  "text": "¿Cuánto pesaba la última vez?",
+  "tool": null
+ },
+ {
+  "text": "¿Qué examen sigue?",
+  "tool": null
+ },
+ {
+  "text": "Hola, ¿cómo estás?",
+  "tool": null
+ },
+ {
+  "text": "¿Qué dosis debería subirle?",
+  "tool": null
+ },
+ {
+  "text": "Busca cuándo tuvo vómitos en octubre",
+  "tool": "search_entries"
+ },
+ {
+  "text": "Elimina el registro de gases #abcd1234",
+  "tool": null
+ }
+]
