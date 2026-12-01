@@ -3,7 +3,7 @@
 Diario de salud para mi perra, Brownie, que se llena conversando: escribes en español lo que pasó y un agente con IA lo registra.
 
 ## El problema
-Anotar popó, comidas, medicinas, peso, exámenes y visitas al veterinario en formularios es lento y se termina olvidando. Aquí basta con contarlo.
+Anotar deposiciones, comidas, medicinas, peso, exámenes y visitas al veterinario en formularios es lento y se termina olvidando. Aquí basta con contarlo.
 
 ## Qué hace el agente
 - Registra, corrige, busca y elimina entradas, y actualiza el plan de alimentos.

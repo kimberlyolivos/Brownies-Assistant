@@ -9,7 +9,7 @@ const hits = new Map(); // límite simple por correo (por instancia)
 
 const SAVE_DECL = {
   name: 'save_entry',
-  description: 'Guarda un registro nuevo en el diario de Brownie (popó, comida, ánimo, medicina, examen, síntoma, peso, visita al veterinario u otro). Úsalo solo cuando tengas los datos esenciales.',
+  description: 'Guarda un registro nuevo en el diario de Brownie (deposición, comida, ánimo, medicina, examen, síntoma, peso, visita al veterinario u otro). Úsalo solo cuando tengas los datos esenciales.',
   parameters: {
     type: 'OBJECT',
     properties: {

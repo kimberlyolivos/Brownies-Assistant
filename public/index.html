@@ -520,7 +520,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
   'use strict';
 
   var TYPES = {
-    poop:{label:'Popó'}, food:{label:'Comida'}, mood:{label:'Ánimo'}, med:{label:'Medicamento'},
+    poop:{label:'Deposiciones'}, food:{label:'Comida'}, mood:{label:'Ánimo'}, med:{label:'Medicamento'},
     exam:{label:'Examen'}, symptom:{label:'Síntoma'}, weight:{label:'Peso'}, vet:{label:'Veterinario'}, other:{label:'Otro'}
   };
   var DETAIL_LABELS = {
@@ -568,7 +568,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     return sp;
   }
   var MODS = {
-    food:{label:'Comidas', color:'--t-food', type:'food'}, allergy:{label:'Alergias', color:'--t-symptom'}, foods:{label:'Alimentos', color:'--t-food'}, poop:{label:'Popó', color:'--t-poop', type:'poop'},
+    food:{label:'Comidas', color:'--t-food', type:'food'}, allergy:{label:'Alergias', color:'--t-symptom'}, foods:{label:'Alimentos', color:'--t-food'}, poop:{label:'Deposiciones', color:'--t-poop', type:'poop'},
     mood:{label:'Ánimo', color:'--t-mood', type:'mood'}, med:{label:'Tratamientos', color:'--t-med', type:'med'},
     exam:{label:'Exámenes', color:'--t-exam', type:'exam'}, vet:{label:'Consultas', color:'--t-vet', type:'vet'},
     symptom:{label:'Síntomas', color:'--t-symptom', type:'symptom'}, weight:{label:'Peso', color:'--t-weight', type:'weight'},
@@ -797,7 +797,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var nx = pendingOf('exam').concat(pendingOf('vet')).sort(function (a, b) { return key(a).localeCompare(key(b)); })[0];
     var box = $('today');
     box.replaceChildren(
-      stat('Popó hoy', String(poop)), stat('Comidas', String(food)), stat('Ánimo', mood != null ? mood + '/5' : '—'),
+      stat('Deposiciones hoy', String(poop)), stat('Comidas', String(food)), stat('Ánimo', mood != null ? mood + '/5' : '—'),
       stat('Medicinas', String(meds), planDoses() ? 'de ' + planDoses() + ' del día' : 'dosis dadas'),
       stat('Próxima cita', nx ? fmtShort(nx.date) : '—', nx ? nx.title : 'ninguna agendada'));
     var since = addDays(t, -2);
@@ -983,7 +983,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
   function saveTool() {
     return {
       name:'save_entry',
-      description:'Guarda un registro nuevo en el diario de Brownie (popó, comida, ánimo, medicina, examen, síntoma, peso, visita al veterinario u otro). Devuelve ok con el id. Úsalo solo cuando tengas los datos esenciales.',
+      description:'Guarda un registro nuevo en el diario de Brownie (deposición, comida, ánimo, medicina, examen, síntoma, peso, visita al veterinario u otro). Devuelve ok con el id. Úsalo solo cuando tengas los datos esenciales.',
       inputSchema:{type:'object', properties:{
         type:{type:'string', enum:['poop','food','mood','med','exam','symptom','weight','vet','other']},
         date:{type:'string', description:'YYYY-MM-DD'}, time:{type:'string', description:'HH:MM, o vacío'},
@@ -1054,7 +1054,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
   }
   function renderChat() { renderChatBody(); renderComposer(); }
   function viewChat() {
-    var ex = ['Hoy hizo popó blanda y sin sangre', 'Le di el trilostano de la noche', 'Pesó 7.3 kg', 'Comió toda su ración de la mañana'];
+    var ex = ['Hoy tuvo una deposición blanda y sin sangre', 'Le di el trilostano de la noche', 'Pesó 7.3 kg', 'Comió toda su ración de la mañana'];
     var wrap = h('div', {class:'view'}, h('div', {class:'chat', id:'chatBody'}),
       chatLog.length ? null : h('div', {class:'filters', id:'chatChips'}, ex.map(function (t) { return h('button', {class:'fchip', type:'button', onclick:function () { chatDraft = t; renderComposer(); }}, t); })),
       h('div', {class:'composer', id:'chatComposer'}));
@@ -1107,7 +1107,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var views = {timeline:viewTimeline, food:viewFood, med:viewMeds, mood:viewMood, poop:viewPoop, foods:viewFoods, vet:viewVet, exam:viewExams, weight:viewWeight, symptom:viewSymptom, days:viewDays, reports:viewReports, vetsum:viewVetSummary};
     if (!views[tab]) return;
     if (!entries.length && tab !== 'days') {
-      v.replaceChildren(empty('Aún no hay registros de Brownie', 'Cuéntale a Claude en el chat qué pasó hoy (popó, comida, ánimo, medicinas, exámenes, visitas al veterinario) y aparecerá aquí.'));
+      v.replaceChildren(empty('Aún no hay registros de Brownie', 'Cuéntale a Claude en el chat qué pasó hoy (deposición, comida, ánimo, medicinas, exámenes, visitas al veterinario) y aparecerá aquí.'));
       return;
     }
     v.replaceChildren(views[tab]());
@@ -1552,7 +1552,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 
   function viewPoop() {
     var list = ofType('poop');
-    if (!list.length) return empty('Sin popó registrada', 'Cuéntale a Claude cuándo hizo y cómo fue, por ejemplo: “popó blanda a las 8, sin sangre”.');
+    if (!list.length) return empty('Sin deposiciones registradas', 'Cuéntale a Claude cuándo fue y cómo era, por ejemplo: “deposición blanda a las 8, sin sangre”.');
     var t = todayStr(), since = addDays(t, -6);
     var sum = function (arr) { return arr.reduce(function (a, e) { return a + (num(det(e).count) || 1); }, 0); };
     var w = list.filter(function (e) { return e.date >= since; });
@@ -1708,7 +1708,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     L.push('');
     L.push('DIGESTIVO Y ALIMENTACIÓN');
     var poops = ofType('poop').filter(inR), pc = poops.reduce(function (a, e) { return a + (num(det(e).count) || 1); }, 0);
-    L.push('- Popó: ' + (poops.length ? pc + ' veces registradas; ' + poops.filter(isBadPoop).length + ' registros con sangre, moco o líquida' : 'sin registros'));
+    L.push('- Deposiciones: ' + (poops.length ? pc + ' veces registradas; ' + poops.filter(isBadPoop).length + ' registros con sangre, moco o líquida' : 'sin registros'));
     var foods = ofType('food').filter(function (e) { return inR(e) && det(e).status !== 'plan'; });
     L.push('- Comidas registradas: ' + foods.length + '; con poco apetito: ' + foods.filter(function (e) { return /poco|no quiso|sin apetito|rechaz/.test(lower(det(e).appetite)); }).length);
     var sy = ofType('symptom').filter(inR).sort(byAsc);
@@ -1802,7 +1802,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
   function reportWeeks() {
     var t = todayStr(), cur = weekStart(t), weeks = [];
     for (var i = 7; i >= 0; i--) weeks.push(addDays(cur, -7 * i));
-    var cols = ['Semana', 'Popó', 'Para vigilar', 'Comidas', 'Dosis', 'Ánimo', 'Síntomas', 'Exámenes'];
+    var cols = ['Semana', 'Deposiciones', 'Para vigilar', 'Comidas', 'Dosis', 'Ánimo', 'Síntomas', 'Exámenes'];
     var head = h('tr', null, cols.map(function (x, i) { return h('th', {class: i ? '' : 'l'}, x); }));
     var rows = weeks.map(function (w) {
       var end = addDays(w, 6);
@@ -1821,7 +1821,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     });
     return h('section', {class:'group'}, h('h2', null, 'Semana a semana ', h('span', null, '· últimas 8 semanas, de lunes a domingo')),
       h('div', {class:'gridwrap'}, h('table', {class:'rtable'}, h('thead', null, head), h('tbody', null, rows))),
-      h('p', {class:'legend'}, 'Ánimo es el promedio de 1 a 5. Para vigilar cuenta popó con sangre, moco o líquida. Un punto significa sin registros.'));
+      h('p', {class:'legend'}, 'Ánimo es el promedio de 1 a 5. Para vigilar cuenta deposiciones con sangre, moco o líquidas. Un punto significa sin registros.'));
   }
 
   function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
@@ -1869,7 +1869,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
       var avg = ls.reduce(function (a, b) { return a + b; }, 0) / ls.length;
       return h('td', {class:'m' + Math.min(5, Math.max(1, Math.round(avg))), title:'Ánimo ' + avg.toFixed(1) + '/5'}, avg % 1 ? avg.toFixed(1) : String(avg));
     }));
-    var poopRow = h('tr', null, h('th', null, 'Popó'), cells(function (d) {
+    var poopRow = h('tr', null, h('th', null, 'Deposiciones'), cells(function (d) {
       var ps = (by[d] || []).filter(function (e) { return e.type === 'poop'; });
       if (!ps.length) return h('td', {class:'zero'}, '·');
       var n = ps.reduce(function (a, e) { return a + (num(det(e).count) || 1); }, 0), bad = ps.some(isBadPoop);
@@ -1884,7 +1884,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     return h('div', {class:'view'},
       h('div', {class:'gridwrap'}, h('table', {class:'days'}, h('thead', null, head),
         h('tbody', null, moodRow, poopRow, countRow('Comida', 'food'), countRow('Medicinas', 'med'), countRow('Síntomas', 'symptom')))),
-      h('p', {class:'legend'}, 'Ánimo de 1 a 5 (promedio del día). El signo ! en popó marca sangre, moco o consistencia líquida.'));
+      h('p', {class:'legend'}, 'Ánimo de 1 a 5 (promedio del día). El signo ! en deposiciones marca sangre, moco o consistencia líquida.'));
   }
 
   window.__chatSaved = function (list) { (list || []).forEach(function (x) { chatLog.push({who:'saved', text:/^(Editado|Eliminado|Plan actualizado)/.test(x.title) ? x.title : 'Guardado · ' + (TYPES[x.type] ? TYPES[x.type].label : x.type) + ' · ' + x.title}); }); persistChat(); };

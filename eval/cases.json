@@ -1,6 +1,6 @@
 [
  {
-  "text": "Brownie hizo popó blanda a las 8:00",
+  "text": "Brownie tuvo una deposición blanda a las 8:00",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -9,7 +9,7 @@
   }
  },
  {
-  "text": "Ayer hizo popó dura, sin sangre",
+  "text": "Ayer tuvo una deposición dura, sin sangre",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -18,7 +18,7 @@
   }
  },
  {
-  "text": "Hizo popó con sangre hoy a las 7:30",
+  "text": "Tuvo una deposición con sangre hoy a las 7:30",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -27,7 +27,7 @@
   }
  },
  {
-  "text": "Popó pastosa con moco esta mañana",
+  "text": "Deposición pastosa con moco esta mañana",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -35,7 +35,7 @@
   }
  },
  {
-  "text": "Hizo popó normal a las 18:00",
+  "text": "Hizo una deposición normal a las 18:00",
   "tool": "save_entry",
   "expect": {
    "type": "poop",
@@ -167,7 +167,7 @@
   }
  },
  {
-  "text": "Hizo popó",
+  "text": "Hizo una deposición",
   "tool": null
  },
  {
