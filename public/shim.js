@@ -1,6 +1,6 @@
-// Capa de adaptación de la versión web.
-// La interfaz se diseñó contra window.claude; este archivo ofrece esa misma API usando
-// Supabase (datos, inicio de sesión y tiempo real) y /api/chat (Gemini).
+// Adapter layer for the web version.
+// The interface was designed for window.claude; this file offers the same API using
+// Supabase (data, sign-in and live updates) and /api/chat (Gemini).
 (function () {
   'use strict';
   var cfg = window.APP_CONFIG || {};

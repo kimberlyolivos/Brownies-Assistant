@@ -1,18 +1,18 @@
-// Núcleo del agente: función serverless que conversa con Gemini y ejecuta sus herramientas sobre Supabase.
+// Core of the agent: a serverless function that talks to Gemini and runs its tools on Supabase.
 //
-// Flujo: valida al usuario -> envía la conversación a Gemini -> ejecuta las herramientas que pida
-// (con validación en el servidor) -> devuelve la respuesta final.
+// Flow: check the user -> send the conversation to Gemini -> run the requested tools
+// (validated on the server) -> return the final answer.
 //
 // POST /api/chat  ->  { text, saved: [{id,title,type}] }
-// Cuerpo: { turns: [{role:'user'|'assistant', content:string}, ...] }  (el primer turno lleva el contexto del diario)
+// Body: { turns: [{role:'user'|'assistant', content:string}, ...] }  (the first turn holds the diary context)
 import { GoogleGenAI } from '@google/genai';
 import { CHAT_RULES } from './_rules.js';
 
 const TYPES = ['poop', 'food', 'mood', 'med', 'exam', 'symptom', 'weight', 'vet', 'other'];
 const MAX_TURNS = 14, MAX_CHARS = 16000, MAX_ROUNDS = 6;
-const hits = new Map(); // límite de uso por token de sesión (en memoria de cada instancia)
+const hits = new Map(); // usage limit per session token (kept in memory by each instance)
 
-// Declaración de las herramientas que el modelo puede llamar.
+// Declaration of the tools the model can call.
 const SAVE_DECL = {
   name: 'save_entry',
   description: 'Guarda un registro nuevo en el diario de Brownie (ida al baño, comida, ánimo, medicina, examen, síntoma, peso, visita al veterinario u otro). Úsalo solo cuando tengas los datos esenciales.',
@@ -77,7 +77,7 @@ const TOOL_DECLS = [
 
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s));
 
-// Validación: nada de lo que propone el modelo se guarda sin pasar por aquí.
+// Validation: everything the model proposes passes through here before being saved.
 function cleanEntry(a) {
   const type = String(a.type || '');
   if (!TYPES.includes(type)) throw new Error('Tipo no válido: ' + type);
@@ -121,8 +121,8 @@ const cleanDetail = (src, base = {}) => {
   }
   return detail;
 };
-// El borrado no depende solo del modelo: el mensaje anterior del asistente debe haber
-// preguntado por ESE registro y la respuesta de la usuaria debe ser un sí.
+// Deleting does not depend on the model alone: the previous assistant message must have
+// asked about THAT entry, and the user's answer must be a yes.
 const norm = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const YES = /^(si|sip|confirmo|confirmado|dale|ok|okay|claro|correcto|adelante|elimina(lo|la)?|borra(lo|la)?)(?![a-z])/;
 export function userConfirmed(turns, entry) {
@@ -135,7 +135,7 @@ export function userConfirmed(turns, entry) {
 }
 const limaToday = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
 
-// Implementación de las herramientas. Usan el token del usuario, así que las reglas RLS siempre aplican.
+// Tool implementations. They use the user's token, so RLS rules always apply.
 function makeTools({ SB, sbHeaders, fetchFn, saved, turns }) {
   const rest = (method, path, body, prefer) => fetchFn(SB + '/rest/v1/' + path, { method, headers: { ...sbHeaders, ...(prefer ? { Prefer: prefer } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   const need = async (r, what) => { if (!r.ok) throw new Error(what + ' (' + r.status + ')'); return r.json(); };
@@ -221,7 +221,7 @@ function makeTools({ SB, sbHeaders, fetchFn, saved, turns }) {
   };
 }
 
-// Las dependencias (ai, fetch, env) se pueden inyectar para probar sin servicios reales.
+// Dependencies (ai, fetch, env) can be injected to test without real services.
 export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
   return async function handler(req, res) {
     if (req.method !== 'POST') return json(res, 405, { error: 'method' });
@@ -233,15 +233,15 @@ export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
     if (!jwt) return json(res, 401, { error: 'auth' });
     const sbHeaders = { apikey: KEY, Authorization: 'Bearer ' + jwt, 'Content-Type': 'application/json' };
 
-    // ¿Es miembro? (Supabase valida el JWT)
+    // Is the user a member? (Supabase checks the JWT)
     let member = false;
     try {
       const r = await fetchFn(SB + '/rest/v1/rpc/is_member', { method: 'POST', headers: sbHeaders, body: '{}' });
       member = r.ok && (await r.json()) === true;
-    } catch { /* cae a no miembro */ }
+    } catch { /* falls back to non-member */ }
     if (!member) return json(res, 403, { error: 'forbidden' });
 
-    // Límite de uso: 30 mensajes cada 10 minutos por sesión
+    // Usage limit: 30 messages every 10 minutes per session
     const now = Date.now(), k = jwt.slice(-24);
     const arr = (hits.get(k) || []).filter((t) => now - t < 600000);
     if (arr.length >= 30) return json(res, 429, { error: 'rate_limited' });
@@ -264,7 +264,7 @@ export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
     const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const saved = [];
     const tools = makeTools({ SB, sbHeaders, fetchFn, saved, turns });
-    // Bucle del agente: el modelo pide herramientas hasta responder en texto (máximo MAX_ROUNDS).
+    // Agent loop: the model calls tools until it answers with text (at most MAX_ROUNDS).
     try {
       for (let round = 0; round < MAX_ROUNDS; round++) {
         const out = await client.models.generateContent({
@@ -279,7 +279,7 @@ export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
           if (!text) return json(res, 502, { error: 'empty' });
           return json(res, 200, { text, saved });
         }
-        contents.push(cand.content); // se devuelve intacto (incluye firmas de pensamiento)
+        contents.push(cand.content); // returned unchanged (includes thought signatures)
         const responses = [];
         for (const p of calls) {
           const fc = p.functionCall;
