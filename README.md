@@ -1,10 +1,38 @@
 # Brownie's Assistant
 
-Web app para registrar la salud de Brownie (popó, comida, medicinas, exámenes, peso, veterinario) con un chat que registra por ti.
+Diario de salud para mi perra, Brownie, que se llena conversando: escribes en español lo que pasó y un agente con IA lo registra.
 
-- **Vercel**: sirve la página (`public/`) y la función del chat (`api/chat.js`).
-- **Supabase**: base de datos (`entries`) + inicio de sesión con enlace al correo. Solo entran los correos de la tabla `members`.
-- **Gemini API**: el chat. La clave vive solo en Vercel, nunca en la página.
+## El problema
+Anotar popó, comidas, medicinas, peso, exámenes y visitas al veterinario en formularios es lento y se termina olvidando. Aquí basta con contarlo.
+
+## Qué hace el agente
+- Registra, corrige, busca y elimina entradas, y actualiza el plan de alimentos.
+- Pregunta cuando falta un dato esencial.
+- No diagnostica ni cambia dosis; ante señales de alarma sugiere llamar a la veterinaria.
+
+## Cómo funciona
+```mermaid
+flowchart LR
+  U[Mensaje en español] --> F["/api/chat (Vercel)"]
+  F -->|reglas y herramientas| G[Gemini]
+  G -->|llamada a herramienta| F
+  F -->|validación| S[(Supabase con RLS)]
+  S --> W[Página web]
+```
+
+## Cuidados
+- La clave de Gemini vive solo en el servidor.
+- Solo los correos autorizados leen y escriben (Row Level Security).
+- Los datos que propone el modelo se validan antes de guardarse.
+- Para borrar, el servidor comprueba que se haya preguntado por ese registro y que la respuesta sea un sí.
+
+## Evaluación
+`npm test` prueba la lógica con Gemini y Supabase simulados.
+`GEMINI_API_KEY=... npm run eval` usa Gemini real (con base de datos simulada) sobre las frases de `eval/cases.json` y mide herramienta, tipo, fecha, hora y campos.
+
+## Limitaciones
+- El límite de 30 mensajes cada 10 minutos vive en memoria de cada instancia; no es un límite global.
+- La confirmación de borrado se basa en el historial que envía la página; protege contra errores del modelo, no contra un usuario autorizado que altere la petición.
 
 ## Puesta en marcha (≈20 min)
 

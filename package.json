@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Diario de salud de Brownie: web estática + función /api/chat (Gemini) + Supabase",
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node test/chat.test.mjs" },
+  "scripts": { "test": "node test/chat.test.mjs", "eval": "node eval/eval.mjs" },
   "dependencies": { "@google/genai": "^2.30.0" }
 }

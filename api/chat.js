@@ -114,9 +114,21 @@ const cleanDetail = (src, base = {}) => {
   }
   return detail;
 };
+// El borrado no depende solo del modelo: el mensaje anterior del asistente debe haber
+// preguntado por ESE registro y la respuesta de la usuaria debe ser un sí.
+const norm = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+const YES = /^(si|sip|confirmo|confirmado|dale|ok|okay|claro|correcto|adelante|elimina(lo|la)?|borra(lo|la)?)(?![a-z])/;
+export function userConfirmed(turns, entry) {
+  const last = turns[turns.length - 1], prev = turns[turns.length - 2];
+  if (!last || !prev || last.role !== 'user' || prev.role !== 'assistant') return false;
+  const asked = norm(prev.content);
+  const about = asked.includes(norm(entry.title)) || asked.includes(String(entry.id).slice(0, 8).toLowerCase());
+  const answer = norm(last.content);
+  return about && /elimin|borr/.test(asked) && YES.test(answer) && !/(?<![a-z])no(?![a-z])/.test(answer);
+}
 const limaToday = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
 
-function makeTools({ SB, sbHeaders, fetchFn, saved }) {
+function makeTools({ SB, sbHeaders, fetchFn, saved, turns }) {
   const rest = (method, path, body, prefer) => fetchFn(SB + '/rest/v1/' + path, { method, headers: { ...sbHeaders, ...(prefer ? { Prefer: prefer } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   const need = async (r, what) => { if (!r.ok) throw new Error(what + ' (' + r.status + ')'); return r.json(); };
   async function resolve(idIn) {
@@ -153,7 +165,7 @@ function makeTools({ SB, sbHeaders, fetchFn, saved }) {
     },
     delete_entry: async (a) => {
       const cur = await resolve(a.id);
-      if (a.confirmed !== true) return { error: 'Falta la confirmación de Kim. Pregúntale si está segura de eliminar "' + cur.title + '" del ' + cur.date + '.' };
+      if (a.confirmed !== true || !userConfirmed(turns, cur)) return { error: 'Falta la confirmación de Kim. Pregúntale exactamente: ¿Segura de eliminar "' + cur.title + '" del ' + cur.date + '?' };
       const rows = await need(await rest('DELETE', 'entries?id=eq.' + encodeURIComponent(cur.id), null, 'return=representation'), 'No se pudo eliminar');
       if (!rows.length) throw new Error('No se pudo eliminar (sin permiso).');
       saved.push({ id: cur.id, title: 'Eliminado: ' + cur.title, type: cur.type });
@@ -242,7 +254,7 @@ export function makeHandler({ ai, fetchFn = fetch, env = process.env } = {}) {
     const client = ai || new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
     const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const saved = [];
-    const tools = makeTools({ SB, sbHeaders, fetchFn, saved });
+    const tools = makeTools({ SB, sbHeaders, fetchFn, saved, turns });
     try {
       for (let round = 0; round < MAX_ROUNDS; round++) {
         const out = await client.models.generateContent({

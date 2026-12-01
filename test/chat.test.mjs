@@ -80,8 +80,14 @@ a2 = script({ call: 'delete_entry', args: { id: 'abcd1234', confirmed: false } }
 await call(h2(a2), { body: { turns } });
 assert.ok(!log.some((l) => l.startsWith('DELETE')));
 assert.match(JSON.stringify(a2.seen[1].contents.at(-1)), /confirmaci/);
+// el modelo dice confirmed=true pero Kim no confirmó: no borra
+for (const bad of [turns, [...turns, { role: 'assistant', content: '¿Segura de eliminar "Gases"?' }, { role: 'user', content: 'no, déjalo' }], [...turns, { role: 'assistant', content: '¿Eliminar "Otro registro"?' }, { role: 'user', content: 'sí' }]]) {
+  a2 = script({ call: 'delete_entry', args: { id: 'abcd1234', confirmed: true } }, { text: '¿Seguro?' });
+  await call(h2(a2), { body: { turns: bad } });
+  assert.ok(!log.some((l) => l.startsWith('DELETE')));
+}
 a2 = script({ call: 'delete_entry', args: { id: 'abcd1234', confirmed: true } }, { text: 'Eliminado.' });
-r = await call(h2(a2), { body: { turns } });
+r = await call(h2(a2), { body: { turns: [...turns, { role: 'assistant', content: '¿Segura de eliminar "Gases" del 2026-10-25?' }, { role: 'user', content: 'Sí, elimínalo' }] } });
 assert.ok(log.some((l) => l.startsWith('DELETE entries?id=eq.abcd1234')));
 assert.equal(r.body.saved[0].title, 'Eliminado: Gases');
 
