@@ -1,6 +1,6 @@
 # 🐾 Brownie's Assistant
 
-**A pet health diary filled in through conversation.** A message in Spanish describes what happened, and an AI agent turns it into organized entries. The project was created to care for Brownie, a dog.
+**A pet health diary filled in through conversation.** A message in Spanish describes what happened, and an AI agent turns it into organized entries. The project was created to care for my daughter Brownie.
 
 `Gemini (function calling)` · `Vercel Functions` · `Supabase (Auth, RLS, Realtime)` · `HTML + JavaScript`
 
