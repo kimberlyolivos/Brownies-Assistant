@@ -8,7 +8,7 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* Diseño: minimalista con el pelaje de Brownie. Avena cálida, tinta carbón, acento chocolate y un guiño sal y pimienta de schnauzer; líneas finas y mucho aire. */
+/* Design: minimal, inspired by Brownie's coat. Warm oat, charcoal ink, chocolate accent and a schnauzer salt-and-pepper touch; thin lines and plenty of space. */
 :root{
   --bg:#F5F2EC; --surface:#FFFEFB; --ink:#25201C; --ink-2:#8A8178; --line:#E9E4DB;
   --accent:#6A4424; --focus:#6A4424; --accent-soft:#EFE7DC;
@@ -185,7 +185,7 @@ pre.summary{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1
   background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg);z-index:20}
 @media (max-width:480px){.entry{grid-template-columns:3.1rem 12px minmax(0,1fr);gap:0 10px}}
 
-/* Ficha, módulos y barra inferior */
+/* Profile card, modules and bottom bar */
 .hero{position:relative;display:flex;gap:18px;align-items:center;padding:22px;border-radius:28px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));
   background:radial-gradient(520px 220px at 100% 0,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),linear-gradient(160deg,var(--accent-soft),var(--surface) 78%);box-shadow:var(--shadow)}
 .avatar{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#FFF3E6;border:0;
@@ -229,7 +229,7 @@ pre.summary{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1
 .petimg{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .avatar,.av{overflow:hidden;padding:0}
 
-/* Alimentación */
+/* Food */
 .diet h2{margin:0 0 8px;font:600 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .diet h2 span{font-weight:500;text-transform:none;letter-spacing:0}
 .diet .per{margin:12px 0 0;font-size:14px}
@@ -276,7 +276,7 @@ pre.summary{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1
 .eform .foot{display:flex;align-items:center;gap:14px}
 .entry.editing{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 
-/* Pendientes */
+/* To-dos */
 .todo{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .todo:first-child{border-top:0}
 .tdchk{padding:7px;border-radius:12px}
@@ -292,7 +292,7 @@ pre.summary{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1
 .tdform input[type=date]{flex:0 1 150px}
 .tdone summary{margin-top:8px;font-size:13px;color:var(--ink-2)}
 
-/* Checklist clásico (anillo y fichas) */
+/* Classic checklist (ring and chips) */
 .fhead{display:flex;align-items:center;gap:16px}
 .ring{flex:none;width:84px;height:84px;position:relative}
 .ring svg{width:84px;height:84px;transform:rotate(-90deg)}
@@ -348,7 +348,7 @@ pre.summary{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1
 .sheet>div{border-radius:24px}
 .sheet input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 
-/* Perfil y otros */
+/* Profile and others */
 .pf{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}
 .pf dt{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding-top:3px}
 .pf dd{margin:0;font-weight:500}
@@ -387,7 +387,7 @@ pre.summary{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1
   .avatar{width:64px;height:64px}.avatar svg{width:34px;height:34px}
   .hero .now{position:static;width:100%}
 }
-/* ===== Capa minimalista ===== */
+/* ===== Minimal layer ===== */
 body{background-image:none;font-feature-settings:"lnum" 1}
 h1,h2,h3{font-weight:500}
 .card,.tile,.qk,.ftile,.wday,.back,.mhead .me,.gridwrap,.composer>div,.empty{border:1px solid var(--line);box-shadow:none}
@@ -395,7 +395,7 @@ h1,h2,h3{font-weight:500}
 h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 .eyebrow{font:500 11px/1 var(--f-body);letter-spacing:.22em;color:var(--ink-2)}
 
-/* Cabecera con guiño sal y pimienta */
+/* Header with a salt-and-pepper touch */
 .hero{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:none;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
   background-image:radial-gradient(circle,var(--ink) .9px,transparent 1.1px),radial-gradient(circle,var(--ink-2) 1.2px,transparent 1.5px);
@@ -408,7 +408,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 .pchip{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
 .pchip b{color:var(--ink);font-weight:600}
 
-/* Datos de hoy: una sola tira con divisores */
+/* Today's data: a single strip with dividers */
 .ledger{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .ledger>div{border:0;border-radius:0;box-shadow:none;background:var(--surface);padding:16px 18px}
 .ledger .k{color:var(--ink-2);font-weight:500;letter-spacing:.12em}
@@ -417,7 +417,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 .sect{display:block;margin:10px 2px 0;font:500 11px var(--f-body);letter-spacing:.2em;color:var(--ink-2)}
 .day h2,.group h2,#dosesToday h2,.diet h2,.chartbox h2{font-weight:500;letter-spacing:.14em;color:var(--ink-2);font-size:11px}
 
-/* Registros */
+/* Entries */
 .entry .title{font:500 19px/1.25 var(--f-display)}
 .entry .type{font-weight:600;letter-spacing:.14em;color:var(--dot)}
 .entry .dot{box-shadow:none;width:10px;height:10px;margin-top:8px}
@@ -425,7 +425,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 .chip em{color:var(--ink-2)}
 .chip.warn{background:color-mix(in srgb,var(--warn) 16%,var(--surface))}
 
-/* Accesos y módulos */
+/* Shortcuts and modules */
 .tile .tt{font:500 19px var(--f-display)}
 .tile .mv{font:600 22px/1.1 var(--f-body);letter-spacing:-.02em}
 .tile:hover{transform:none;box-shadow:none;border-color:var(--mc)}
@@ -444,7 +444,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 .fchip{background:transparent}
 .fchip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;font-weight:600}
 
-/* Controles */
+/* Controls */
 .tick{border-radius:7px;border-color:color-mix(in srgb,var(--ink-2) 65%,transparent)}
 .slot{border-radius:12px;border-width:1px;background:var(--surface);font-weight:500}
 .slot.on{border-color:var(--accent);background:var(--accent-soft)}
@@ -595,7 +595,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
   var sampleFn = null, toolsOk = false, chatLog = [], chatTurns = [], chatBusy = false, chatCtl = null, chatDraft = '', chatStream = '';
   var labGroup = 'Bioquímica', labParam = 'ALT (TGP)', dl = null;
 
-  /* ---------- utilidades ---------- */
+  /* ---------- utilities ---------- */
   function h(tag, props) {
     var el = document.createElement(tag);
     if (props) Object.keys(props).forEach(function (k) {
@@ -647,7 +647,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
   }
 
-  /* ---------- registros ---------- */
+  /* ---------- entries ---------- */
   function detailChips(e) {
     var d = det(e), out = [];
     Object.keys(d).forEach(function (k) {
@@ -691,7 +691,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
         foot));
   }
 
-  /* ---------- editar un registro ---------- */
+  /* ---------- edit an entry ---------- */
   var NO_EDIT = {kind:1, item:1, ref:1, given:1, meal:1};
   function startEdit(e) {
     var d = det(e), dd = {};
@@ -774,7 +774,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
   function ledger(cells) { return h('section', {class:'ledger'}, cells.map(function (c) { return stat(c[0], c[1], c[2]); })); }
   function empty(title, text) { return h('div', {class:'empty'}, h('b', null, title), h('p', null, text)); }
 
-  /* ---------- resumen de hoy ---------- */
+  /* ---------- today's summary ---------- */
   function pendingOf(type) {
     var t = todayStr();
     return ofType(type).filter(function (e) { return lower(det(e).status) === 'pendiente' && e.date >= t; })
@@ -810,7 +810,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     }));
   }
 
-  /* ---------- inicio por módulos y navegación ---------- */
+  /* ---------- module home and navigation ---------- */
   function go(id) { tab = id; confirmId = null; renderScreen(); window.scrollTo(0, 0); }
   function modStats(id) {
     var t = todayStr(), todays = entries.filter(function (e) { return e.date === t; });
@@ -943,7 +943,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var dc = dietCard(true);
     return h('div', {class:'view'}, dc ? h('section', {class:'card'}, dc) : null, viewFoods());
   }
-  // En plan.avoid, kind:'dieta' son alimentos que el plan manda no usar (no son alergias).
+  // In plan.avoid, kind:'dieta' marks foods the plan excludes (they are not allergies).
   function isAllergy(a) { return a.kind !== 'dieta'; }
   function viewAllergy() {
     var pe = dietEntry(), av = (pe && pe.plan.avoid ? pe.plan.avoid : []).filter(isAllergy);
@@ -961,7 +961,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var cta = h('button', {class:'cta', type:'button', onclick:function () { go('chat'); }}); cta.appendChild(svgIcon('plus')); cta.appendChild(document.createTextNode('Registrar peso con Claude'));
     return h('div', {class:'view'}, card, cta, viewWeight());
   }
-  /* ---------- chat dentro de la página (en la versión web responde Gemini vía /api/chat) ---------- */
+  /* ---------- in-page chat (in the web version, Gemini answers through /api/chat) ---------- */
   var CHAT_KEY = 'brownie_chat_v1';
   try { var saved = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null'); if (saved && Array.isArray(saved.log)) { chatLog = saved.log.slice(-40); chatTurns = (saved.turns || []).slice(-12); } } catch (e) {}
   function persistChat() { try { localStorage.setItem(CHAT_KEY, JSON.stringify({log:chatLog.slice(-40), turns:chatTurns.slice(-12)})); } catch (e) {} }
@@ -1112,7 +1112,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     }
     v.replaceChildren(views[tab]());
   }
-  /* ---------- pendientes ---------- */
+  /* ---------- to-dos ---------- */
   function todoList() { return entries.filter(function (e) { return e.type === 'other' && det(e).kind === 'todo'; }); }
   function todoDoneOf(todo) { return entries.filter(function (e) { return e.type === 'other' && det(e).kind === 'todo-done' && det(e).ref === todo.id; }); }
   var todoBusy = false, todoBuilt = false, todoListBox = null;
@@ -1191,7 +1191,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 
   function renderAll() { renderHero(); renderToday(); renderDoses(); renderTodos(); renderScreen(); }
 
-  /* ---------- tratamiento, dosis y "hace cuánto" ---------- */
+  /* ---------- treatment, doses and "how long ago" ---------- */
   function isPlan(e) { return e.type === 'med' && det(e).kind === 'plan'; }
   function isDose(e) { return e.type === 'med' && det(e).kind !== 'plan'; }
   function nameKey(e) { return lower(det(e).name || e.title).trim(); }
@@ -1246,7 +1246,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     box.replaceChildren.apply(box, [h('h2', null, 'Medicinas de hoy ', h('span', null, '· ' + given + ' de ' + total + ' dosis'))].concat(rows));
   }
 
-  /* ---------- ración diaria según la nutricionista ---------- */
+  /* ---------- daily ration set by the nutritionist ---------- */
   var UNITS = {'g':'g', 'claras':'claras', 'cucharita':'cdta', 'cucharada':'cda', 'cápsula':'cápsula', 'pastilla':'pastilla', 'gotas':'gotas'};
   function dietEntry() {
     return entries.filter(function (e) { return e.type === 'food' && det(e).status === 'plan' && e.plan && Array.isArray(e.plan.items); }).sort(byDesc)[0] || null;
@@ -1327,7 +1327,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var dd = dayDiff(e.date, todayStr());
     return dd === 0 ? 'hoy' : dd === 1 ? 'ayer' : 'hace ' + dd + ' días';
   }
-  /* ---------- gráficos ---------- */
+  /* ---------- charts ---------- */
   function lineChart(points, o) {
     var W = 640, H = 210, L = 38, R = 18, T = 20, B = 28, n = points.length;
     var first = points[0].d, last = points[n - 1].d, span = Math.max(6, dayDiff(first, last));
@@ -1359,7 +1359,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     return box;
   }
 
-  /* ---------- vistas ---------- */
+  /* ---------- views ---------- */
   function viewTimeline() {
     var present = {};
     entries.forEach(function (e) { present[TYPES[e.type] ? e.type : 'other'] = true; });
@@ -1400,7 +1400,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var l = checksOf(x.id, from, to);
     return l.some(function (e) { return num(det(e).given) != null; }) ? givenOf(x, l) >= (num(x.qty) || 0) - 0.001 : l.length > 0;
   }
-  // Pavita y pescado blanco se alternan: unos días uno, otros días el otro.
+  // Turkey and white fish alternate: some days one, other days the other.
   function planItems(plan) {
     var items = plan.items.slice(), pavo = items.filter(function (x) { return x.id === 'pavo'; })[0] || items.filter(function (x) { return /pavo|pavita/.test(lower(x.name)) && !isWeekly(x); })[0];
     var pesc = items.filter(function (x) { return x.id === 'pescado'; })[0];
@@ -1431,10 +1431,10 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     if (given != null) { d.given = given; d.amount = fmtNum(given) + ' ' + unitName(x); } else d.amount = fmtQty(x.qty, x.unit);
     await col.add({type:'other', date:t, time:tm, title:x.name, detail:d, note:'', alert:'', raw:'Marcado en la página', createdAt:Date.now(), at:t + 'T' + tm});
   }
-  /* ---------- semana de 7 casilleros ---------- */
+  /* ---------- seven-box week ---------- */
   function weeklyCount(x) { var m = /(\d+)\s*(d[ií]as?|veces)/.exec(lower(x.freq)); return m ? Math.min(7, Number(m[1])) : 1; }
   function seeded(str) { var n = 0; for (var i = 0; i < str.length; i++) n = (n * 31 + str.charCodeAt(i)) >>> 0; return function () { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; }; }
-  // Días al azar (fijos para esa semana) donde aparece un suplemento semanal; los días ya marcados siempre se respetan.
+  // Random days (fixed for that week) for a weekly supplement; days already checked are always kept.
   function weekSlots(x, days) {
     var marked = days.filter(function (d) { return checksOf(x.id, d, d).length > 0; }), need = Math.max(weeklyCount(x), marked.length);
     var rnd = seeded(days[0] + '|' + x.id), pool = days.filter(function (d) { return marked.indexOf(d) < 0; });
@@ -1489,7 +1489,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     });
     return h('div', {class:'wgrid'}, cols);
   }
-  /* ---------- editar el plan ---------- */
+  /* ---------- edit the food plan ---------- */
   var planEditOpen = false, planBusy = false;
   async function savePlan(plan, rows) {
     if (!col || !canWrite || planBusy) return;
@@ -1741,7 +1741,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
       h('div', {class:'card'}, pre), h('div', null, btn));
   }
 
-  /* ---------- reportes ---------- */
+  /* ---------- reports ---------- */
   function fmtNum(v) { return (Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 100) / 100) + ''; }
   function fmtYmd(s) { return fmtShort(s) + ' ' + s.slice(0, 4); }
   function labData() {
@@ -1889,7 +1889,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
 
   window.__chatSaved = function (list) { (list || []).forEach(function (x) { chatLog.push({who:'saved', text:/^(Editado|Eliminado|Plan actualizado)/.test(x.title) ? x.title : 'Guardado · ' + (TYPES[x.type] ? TYPES[x.type].label : x.type) + ' · ' + x.title}); }); persistChat(); };
 
-  /* ---------- arranque ---------- */
+  /* ---------- startup ---------- */
   function init() {
     $('nowLabel').textContent = cap(new Intl.DateTimeFormat('es', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(new Date()));
     renderHero(); renderToday(); renderScreen();

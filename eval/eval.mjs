@@ -1,6 +1,6 @@
-// Evaluación del agente: mide si Gemini elige la herramienta y extrae bien los datos de cada frase.
-// Usa Gemini real y Supabase simulado (no toca el diario).
-// Uso: GEMINI_API_KEY=... npm run eval
+// Agent evaluation: checks whether Gemini picks the right tool and extracts the right data.
+// Uses real Gemini and simulated Supabase (the diary is not touched).
+// Usage: GEMINI_API_KEY=... npm run eval
 import { readFileSync } from 'node:fs';
 import { GoogleGenAI } from '@google/genai';
 import { makeHandler } from '../api/chat.js';

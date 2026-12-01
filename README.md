@@ -1,91 +1,91 @@
 # 🐾 Brownie's Assistant
 
-**Un diario de salud para mascotas que se llena conversando.** Escribes en español lo que pasó y un agente de IA lo convierte en registros ordenados. Nació para cuidar a Brownie, mi perra.
+**A pet health diary filled in through conversation.** A message in Spanish describes what happened, and an AI agent turns it into organized entries. The project was created to care for Brownie, a dog.
 
 `Gemini (function calling)` · `Vercel Functions` · `Supabase (Auth, RLS, Realtime)` · `HTML + JavaScript`
 
-## El problema
-Anotar en formularios las idas al baño, comidas, medicinas, peso, exámenes y visitas al veterinario es lento y se termina olvidando.
+## The problem
+Filling in forms for bathroom visits, meals, medicines, weight, exams and vet visits is slow, so it is often forgotten.
 
-## La solución
-Basta con contarlo:
+## The solution
+A short message is enough:
 
-> «Ayer la pesé: 17 kilos» → registro de peso con la fecha de ayer.
->
-> «Le di 0.5 ml de Proteliv a las 9:00» → dosis registrada a esa hora.
-
-## Qué hace el agente
-- Registra, corrige, busca y elimina entradas del diario.
-- Actualiza el plan de alimentación de la nutricionista.
-- Pregunta cuando falta un dato esencial.
-- No diagnostica ni cambia dosis; ante señales de alarma sugiere llamar a la veterinaria.
-
-| Herramienta | Función |
+| Message (in Spanish) | Result |
 |---|---|
-| `save_entry` | Crea un registro |
-| `update_entry` | Corrige un registro existente |
-| `delete_entry` | Elimina, previa confirmación |
-| `search_entries` | Busca en todo el historial |
-| `update_food_plan` | Crea una nueva versión del plan de alimentos |
+| "Ayer la pesé: 17 kilos" (Weighed her yesterday: 17 kilos) | Weight entry dated yesterday |
+| "Le di 0.5 ml de Proteliv a las 9:00" (Gave 0.5 ml of Proteliv at 9:00) | Medicine dose logged at that time |
 
-## Arquitectura
+## What the agent does
+- Adds, corrects, searches and deletes diary entries.
+- Updates the food plan from the nutritionist.
+- Asks a question when key information is missing.
+- Does not diagnose or change doses. When there are warning signs, it suggests calling the vet.
+
+| Tool | Purpose |
+|---|---|
+| `save_entry` | Creates an entry |
+| `update_entry` | Corrects an entry |
+| `delete_entry` | Deletes an entry after confirmation |
+| `search_entries` | Searches the full history |
+| `update_food_plan` | Creates a new version of the food plan |
+
+## How it works
 ```mermaid
 flowchart LR
-  U[Mensaje en español] --> F["/api/chat (Vercel)"]
-  F -->|reglas y herramientas| G[Gemini]
-  G -->|llamada a herramienta| F
-  F -->|validación| S[(Supabase con RLS)]
-  S --> W[Página web]
+  U[Message in Spanish] --> F["/api/chat (Vercel)"]
+  F -->|rules and tools| G[Gemini]
+  G -->|tool call| F
+  F -->|validation| S[(Supabase with RLS)]
+  S --> W[Web page]
 ```
 
-## Decisiones de diseño
-- **La clave de Gemini vive solo en el servidor.**
-- **Acceso restringido:** solo los correos autorizados leen y escriben (Row Level Security).
-- **El modelo propone, el servidor valida** los datos antes de guardarlos.
-- **Borrado protegido:** el servidor comprueba que se haya preguntado por ese registro y que la respuesta sea un sí.
+## Design choices
+- **Protected key:** the Gemini key stays on the server.
+- **Limited access:** only approved emails can read and write (Row Level Security).
+- **Checked data:** the model proposes, and the server validates before saving.
+- **Safe deletion:** the server checks that the entry was asked about and that the answer was yes.
 
-## Calidad y evaluación
-- `npm test`: prueba la lógica con Gemini y Supabase simulados.
-- `GEMINI_API_KEY=... npm run eval`: usa Gemini real (con base de datos simulada) sobre 30 frases de `eval/cases.json` y mide herramienta, tipo, fecha, hora y campos.
+## Testing and evaluation
+- `npm test` checks the logic with simulated Gemini and Supabase.
+- `GEMINI_API_KEY=... npm run eval` uses real Gemini with a simulated database on 30 sentences from `eval/cases.json`. It measures the tool, type, date, time and fields.
 
-## Limitaciones
-- El límite de 30 mensajes cada 10 minutos vive en memoria de cada instancia; no es global.
-- La confirmación de borrado se basa en el historial que envía la página: protege contra errores del modelo, no contra un usuario autorizado que altere la petición.
+## Limitations
+- The limit of 30 messages every 10 minutes is kept in memory by each server instance, so it is not global.
+- Delete confirmation relies on the history sent by the page. It protects against model mistakes, not against an approved user who alters the request.
 
-## Estructura
-| Ruta | Contenido |
+## Project structure
+| Path | Content |
 |---|---|
-| `public/index.html` | Interfaz completa |
-| `public/shim.js` | Conexión con Supabase y `/api/chat` |
-| `api/chat.js` | Autenticación, agente y herramientas |
-| `api/_rules.js` | Instrucciones del asistente |
-| `supabase/schema.sql` | Tablas, reglas de acceso y tiempo real |
-| `test/`, `eval/` | Pruebas y evaluación |
+| `public/index.html` | Full interface (in Spanish) |
+| `public/shim.js` | Connection to Supabase and `/api/chat` |
+| `api/chat.js` | Authentication, agent and tools |
+| `api/_rules.js` | Assistant instructions |
+| `supabase/schema.sql` | Tables, access rules and live updates |
+| `test/`, `eval/` | Tests and evaluation |
 
-## Puesta en marcha (≈20 min)
+## Setup (about 20 minutes)
 
 ### 1. Supabase
-1. Crea un proyecto en supabase.com (plan gratis).
-2. **SQL Editor** → pega `supabase/schema.sql` → Run.
-3. En el mismo editor corre: `insert into public.members (email) values ('tu-correo@gmail.com');` (uno por cada persona que podrá entrar).
-4. (Opcional) Pega y corre `brownie-seed.sql` (tus datos actuales; este archivo NO va a GitHub).
-5. **Authentication → URL Configuration**: más adelante, cuando tengas la URL de Vercel, ponla en *Site URL* y en *Redirect URLs*.
-6. **Project Settings → API**: copia *Project URL* y la clave *anon public*.
+1. A new project is created at supabase.com (free plan).
+2. `supabase/schema.sql` is run in the **SQL Editor**.
+3. Each approved person is added in the same editor: `insert into public.members (email) values ('name@example.com');`
+4. Optional: existing data is loaded with `brownie-seed.sql`, a private file that is not stored on GitHub.
+5. **Project Settings → API** provides the *Project URL* and the *anon public* key.
 
-### 2. Configuración
-Edita `public/config.js` con la URL y la anon key de Supabase (son públicas por diseño; la seguridad la dan las reglas RLS).
+### 2. Configuration
+The Supabase URL and anon key go in `public/config.js`. They are public by design, and the RLS rules protect the data.
 
 ### 3. Gemini
-Crea una clave en aistudio.google.com/apikey. El proyecto usa el plan gratuito, que es limitado y permite a Google usar lo enviado para mejorar sus productos. También se puede activar facturación y fijar un límite de gasto.
+The API key is created at aistudio.google.com/apikey. The project uses the free plan, which has limits and allows Google to use the submitted content to improve its products. Billing with a spending limit is also an option.
 
 ### 4. Vercel
-1. Haz un fork o sube tu copia a GitHub (nunca incluyas claves ni datos reales).
-2. En vercel.com → Add New Project → importa el repo (Framework: *Other*).
-3. **Environment Variables**: `GEMINI_API_KEY`, `GEMINI_MODEL` (por defecto `gemini-3.5-flash-lite`), `SUPABASE_URL`, `SUPABASE_ANON_KEY`.
-4. Deploy. Copia la URL y vuelve al paso 1.5.
+1. The code is uploaded to a GitHub repository, without secret keys or real data.
+2. The repository is imported in vercel.com (**Add New Project**, Framework: *Other*).
+3. The environment variables are `GEMINI_API_KEY`, `GEMINI_MODEL` (default: `gemini-3.5-flash-lite`), `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+4. After deployment, the Vercel URL is added to Supabase under **Authentication → URL Configuration** (*Site URL* and *Redirect URLs*).
 
-## Probar en local
-Requiere Node 20 o superior.
+## Local testing
+Node 20 or later is required.
 
 ```bash
 npm install
