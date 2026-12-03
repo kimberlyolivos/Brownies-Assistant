@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Brownie's Assistant</title>
+<title>Petly AI</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -492,7 +492,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
       <button class="avatar" id="avatar" type="button" aria-label="Mi perro"></button>
       <div>
         <p class="eyebrow">Diario de salud</p>
-        <h1>Brownie's Assistant</h1>
+        <h1>Petly AI</h1>
         <div class="pchips" id="pchips"></div>
       </div>
       <p class="now" id="nowLabel"></p>
@@ -1846,7 +1846,7 @@ h1{font:500 clamp(36px,10vw,54px)/1 var(--f-display);letter-spacing:-.03em}
     var t = todayStr();
     return h('section', {class:'group'}, h('h2', null, 'Descargar ', h('span', null, '· copia fuera de la página')),
       dl ? h('div', {class:'btnrow'},
-        h('button', {class:'btn', type:'button', onclick:function () { saveFile('brownie-diario-' + t + '.csv', entriesCsv()); }}, 'Todos los registros (CSV)'),
+        h('button', {class:'btn', type:'button', onclick:function () { saveFile('petly-ai-' + t + '.csv', entriesCsv()); }}, 'Todos los registros (CSV)'),
         h('button', {class:'btn', type:'button', onclick:function () { saveFile('brownie-resumen-vet-' + t + '.txt', vetSummaryText()); }}, 'Resumen para el veterinario (TXT)'))
       : h('p', {class:'hint'}, 'La descarga no está disponible en esta vista. En la pestaña Resumen vet puedes copiar el texto.'),
       h('p', {class:'legend'}, 'El CSV abre en Excel e incluye notas y valores de laboratorio de todos los exámenes.'));

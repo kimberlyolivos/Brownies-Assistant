@@ -1,4 +1,4 @@
--- Brownie's Assistant · data model and security
+-- Petly AI · data model and security
 -- members: who can sign in. entries: the diary. Row Level Security protects both tables.
 --
 -- Run the whole file in Supabase > SQL Editor.

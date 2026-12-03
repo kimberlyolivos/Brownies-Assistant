@@ -1,4 +1,4 @@
-# 🐾 Brownie's Assistant
+# 🐾 Petly AI
 
 **A pet health diary filled in through conversation.** A message in Spanish describes what happened, and an AI agent turns it into organized entries. The project was created to care for my daughter Brownie.
 
